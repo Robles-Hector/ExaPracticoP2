@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="prime-hero p-5 mb-4 shadow">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <span class="badge bg-info text-dark mb-2">ASP.NET Core MVC &middot; .NET 10 &middot; PostgreSQL</span>
+            <h1 class="display-5 fw-bold mb-3">Catálogo Audiovisual PrimeVideo</h1>
+            <p class="lead text-light opacity-75 mb-4">
+                Plataforma web con Entity Framework Core (Database First + Code First), reportes estadísticos mediante LINQ,
+                ASP.NET Core Identity con control de roles, autenticación multifactor TOTP, confirmación SMTP y Google OAuth.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Catalogo" asp-action="Index" class="btn btn-info text-dark fw-semibold px-4">
+                        Explorar Catálogo
+                    </a>
+                    <a asp-controller="Favoritos" asp-action="Index" class="btn btn-outline-light px-4">
+                        Mis Favoritos
+                    </a>
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Reportes" asp-action="Index" class="btn btn-warning text-dark fw-semibold px-4">
+                            Ver Reportes LINQ
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-info text-dark fw-semibold px-4">
+                        Iniciar Sesión
+                    </a>
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light px-4">
+                        Crear Cuenta
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="bg-dark bg-opacity-50 p-4 rounded border border-secondary">
+                <h5 class="text-info mb-3">Resumen en PostgreSQL</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between py-1 border-bottom border-secondary">
+                        <span>Total de títulos</span>
+                        <strong>@ViewBag.TotalContenidos</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1 border-bottom border-secondary">
+                        <span>Películas (MOVIE)</span>
+                        <strong>@ViewBag.TotalPeliculas</strong>
+                    </li>
+                    <li class="d-flex justify-content-between py-1 border-bottom border-secondary">
+                        <span>Series (TV_SHOW)</span>
+                        <strong>@ViewBag.TotalSeries</strong>
+                    </li>
+                    <li class="d-flex justify-content-between pt-1">
+                        <span>Géneros registrados</span>
+                        <strong>@ViewBag.TotalGeneros</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Catálogo y Detalles</h5>
+                <p class="card-text text-muted">
+                    Consulta películas y series desde <code>PrimeVideoContext</code> (Database First) con filtros por título y tipo, además de ficha técnica completa.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Reportes Estadísticos LINQ</h5>
+                <p class="card-text text-muted">
+                    Sección restringida al rol <strong>Administrador</strong> con consultas LINQ sobre EF Core: distribución por tipo y top 5 años de lanzamiento.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Seguridad y Favoritos</h5>
+                <p class="card-text text-muted">
+                    Identity con contexto separado (<code>ApplicationDbContext</code>), MFA TOTP con código QR, roles, SMTP, Google OAuth y tabla Code First <code>favoritos</code>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

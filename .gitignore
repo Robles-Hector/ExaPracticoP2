@@ -1,0 +1,26 @@
+# Build results
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Dependencies & temp files
+node_modules/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Secrets & local overrides
+.env
+*.env
+secrets.json
+appsettings.Local.json

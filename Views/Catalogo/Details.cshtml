@@ -1,0 +1,113 @@
+@model PrimeVideoApp.Models.ViewModels.ContenidoDetalleViewModel
+@{
+    ViewData["Title"] = Model.Contenido.Title;
+    var currentUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">&larr; Volver al catálogo</a>
+</div>
+
+@if (TempData["FavoritoMsg"] != null)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @TempData["FavoritoMsg"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+        <div>
+            <h3 class="mb-1">@Model.Contenido.Title</h3>
+            <span class="badge @(Model.Contenido.ContentType == "MOVIE" ? "prime-badge-movie" : "prime-badge-tv") me-2">
+                @Model.Contenido.ContentType
+            </span>
+            <span class="badge bg-secondary me-2">Código: @Model.Contenido.SourceId</span>
+            <span class="badge bg-light text-dark">Año: @(Model.Contenido.ReleaseYear?.ToString() ?? "N/D")</span>
+        </div>
+        <form asp-controller="Favoritos" asp-action="Toggle" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="contenidoId" value="@Model.Contenido.Id" />
+            <input type="hidden" name="returnUrl" value="@currentUrl" />
+            <button type="submit" class="btn @(Model.EsFavorito ? "btn-warning" : "btn-outline-warning")">
+                @(Model.EsFavorito ? "★ En Mis Favoritos" : "☆ Agregar a Favoritos")
+            </button>
+        </form>
+    </div>
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-8">
+                <h5 class="text-primary">Sinopsis</h5>
+                <p class="lead fs-6">
+                    @(string.IsNullOrWhiteSpace(Model.Contenido.Description) ? "Sin descripción registrada." : Model.Contenido.Description)
+                </p>
+
+                <hr />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Directores</h6>
+                        @if (Model.Directores.Any())
+                        {
+                            <p class="mb-0">@string.Join(", ", Model.Directores)</p>
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">No especificado</p>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Elenco principal</h6>
+                        @if (Model.Elenco.Any())
+                        {
+                            <p class="mb-0">@string.Join(", ", Model.Elenco)</p>
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">No especificado</p>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-light p-3 rounded border">
+                    <h6 class="fw-bold text-uppercase text-muted mb-3">Ficha Técnica</h6>
+                    <dl class="row mb-0 small">
+                        <dt class="col-5">ID Interno</dt>
+                        <dd class="col-7">@Model.Contenido.Id</dd>
+
+                        <dt class="col-5">Clasificación</dt>
+                        <dd class="col-7">@(string.IsNullOrWhiteSpace(Model.Contenido.Rating) ? "Sin clasificar" : Model.Contenido.Rating)</dd>
+
+                        <dt class="col-5">Duración</dt>
+                        <dd class="col-7">@(Model.Contenido.DurationText ?? "N/D")</dd>
+
+                        <dt class="col-5">Fecha añadido</dt>
+                        <dd class="col-7">@(Model.Contenido.DateAdded?.ToString("yyyy-MM-dd") ?? "N/D")</dd>
+
+                        <dt class="col-5">Géneros</dt>
+                        <dd class="col-7">
+                            @if (Model.Generos.Any())
+                            {
+                                @foreach (var g in Model.Generos)
+                                {
+                                    <span class="badge bg-info text-dark me-1 mb-1">@g</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">N/D</span>
+                            }
+                        </dd>
+
+                        <dt class="col-5">Países</dt>
+                        <dd class="col-7">
+                            @(Model.Paises.Any() ? string.Join(", ", Model.Paises) : "N/D")
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,104 @@
+@model List<PrimeVideoApp.Models.ViewModels.UsuarioRolViewModel>
+@{
+    ViewData["Title"] = "Administración de Usuarios y Roles";
+    var rolesDisponibles = ViewBag.RolesDisponibles as string[] ?? new[] { "Administrador", "Consulta" };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Administración de Usuarios y Roles</h2>
+        <p class="text-muted mb-0">Asignación controlada de permisos (roles Administrador y Consulta) mediante Identity.</p>
+    </div>
+    <span class="badge bg-primary fs-6">Total usuarios: @Model.Count</span>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mensaje"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Correo Electrónico</th>
+                    <th>Email Confirmado</th>
+                    <th>MFA (TOTP)</th>
+                    <th>Proveedores Externos</th>
+                    <th>Rol Actual</th>
+                    <th style="width: 280px;">Asignar Rol</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@u.Email</td>
+                        <td>
+                            @if (u.EmailConfirmed)
+                            {
+                                <span class="badge bg-success">Confirmado</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Pendiente</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.TwoFactorEnabled)
+                            {
+                                <span class="badge bg-info text-dark">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.ExternalProviders.Any())
+                            {
+                                @foreach (var p in u.ExternalProviders)
+                                {
+                                    <span class="badge bg-outline-primary border border-primary text-primary me-1">@p</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Cuenta local</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="badge @(u.RolActual == "Administrador" ? "bg-danger" : "bg-primary")">
+                                @u.RolActual
+                            </span>
+                        </td>
+                        <td>
+                            <form asp-action="AsignarRol" method="post" class="d-flex gap-2">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@u.UserId" />
+                                <select name="rolSeleccionado" class="form-select form-select-sm">
+                                    @foreach (var r in rolesDisponibles)
+                                    {
+                                        <option value="@r" selected="@(r == u.RolActual)">@r</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

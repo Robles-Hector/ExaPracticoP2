@@ -1,0 +1,53 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+body {
+  margin-bottom: 70px;
+  background-color: #f4f6f9;
+  color: #1a242f;
+}
+
+.prime-navbar {
+  background: linear-gradient(90deg, #0f171e 0%, #1a242f 100%);
+  border-bottom: 2px solid #00a8e1;
+}
+
+.prime-brand {
+  color: #00a8e1 !important;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.prime-hero {
+  background: linear-gradient(135deg, #0f171e 0%, #1b2c3f 65%, #005b82 100%);
+  color: #ffffff;
+  border-radius: 12px;
+}
+
+.prime-badge-movie {
+  background-color: #0073a8;
+  color: #fff;
+}
+
+.prime-badge-tv {
+  background-color: #6f42c1;
+  color: #fff;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  line-height: 55px;
+  background-color: #0f171e;
+  color: #94a3b8;
+}

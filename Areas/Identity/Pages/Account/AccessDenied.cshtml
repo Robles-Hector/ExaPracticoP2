@@ -1,0 +1,26 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-7">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">403 - Acceso denegado</h4>
+            </div>
+            <div class="card-body">
+                <p class="lead text-danger fw-semibold">No tienes permisos suficientes para acceder a este recurso.</p>
+                <p class="text-muted">
+                    Esta sección está restringida a usuarios con el rol <strong>Administrador</strong>.
+                    Tu cuenta actual (<code>@User.Identity?.Name</code>) no cuenta con la autorización requerida.
+                </p>
+                <div class="mt-4 d-flex gap-2">
+                    <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary">Volver al Catálogo</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Ir al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

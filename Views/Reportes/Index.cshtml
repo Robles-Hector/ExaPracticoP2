@@ -1,0 +1,102 @@
+@model PrimeVideoApp.Models.ViewModels.ReportesViewModel
+@{
+    ViewData["Title"] = "Reportes LINQ";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Reportes Estadísticos mediante LINQ</h2>
+        <p class="text-muted mb-0">Consultas ejecutadas sobre PostgreSQL mediante Entity Framework Core y expresiones lambda (Acceso exclusivo rol Administrador).</p>
+    </div>
+    <span class="badge bg-warning text-dark fs-6">Total Catálogo: @Model.TotalContenidos</span>
+</div>
+
+<div class="row g-4">
+    <!-- Reporte A -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Reporte A. Distribución del catálogo por tipo</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">
+                    Cantidad de películas y series disponibles agrupadas por <code>content_type</code> usando <code>GroupBy</code>, <code>Select</code> y <code>Count</code>.
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered align-middle mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Tipo de Contenido</th>
+                                <th class="text-end">Cantidad</th>
+                                <th class="text-end">Porcentaje</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.DistribucionPorTipo)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge @(item.TipoContenido == "MOVIE" ? "prime-badge-movie" : "prime-badge-tv") me-1">
+                                            @item.TipoContenido
+                                        </span>
+                                        @(item.TipoContenido == "MOVIE" ? "Películas" : item.TipoContenido == "TV_SHOW" ? "Series" : "Otros")
+                                    </td>
+                                    <td class="text-end fw-bold">@item.Cantidad.ToString("N0")</td>
+                                    <td class="text-end">@item.Porcentaje.ToString("0.00")%</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot class="table-light fw-bold">
+                            <tr>
+                                <td>Total General</td>
+                                <td class="text-end">@Model.TotalContenidos.ToString("N0")</td>
+                                <td class="text-end">100.00%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reporte B -->
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Reporte B. Top 5 años con mayor cantidad de contenido</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">
+                    Cinco años de lanzamiento con mayor registro de películas y series, excluyendo nulos y ordenados de mayor a menor usando <code>Where</code>, <code>GroupBy</code>, <code>OrderByDescending</code> y <code>Take(5)</code>.
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered align-middle mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th class="text-center">#</th>
+                                <th class="text-center">Año de Lanzamiento</th>
+                                <th class="text-end">Películas</th>
+                                <th class="text-end">Series</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ var rank = 1; }
+                            @foreach (var anio in Model.TopAnios)
+                            {
+                                <tr>
+                                    <td class="text-center fw-bold">@rank</td>
+                                    <td class="text-center fw-semibold">@anio.AnioLanzamiento</td>
+                                    <td class="text-end">@anio.Peliculas.ToString("N0")</td>
+                                    <td class="text-end">@anio.Series.ToString("N0")</td>
+                                    <td class="text-end fw-bold text-primary">@anio.Cantidad.ToString("N0")</td>
+                                </tr>
+                                rank++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
